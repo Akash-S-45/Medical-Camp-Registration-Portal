@@ -23,7 +23,7 @@ function Contact() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     if (isSubmitting) return;
@@ -39,19 +39,33 @@ function Contact() {
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      toast.success("Message sent successfully!");
+    try {
+      const response = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-      console.log(formData);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Message sending failed!");
+      }
+
+      toast.success(data.message || "Message sent successfully!");
 
       setFormData({
         name: "",
         email: "",
         message: "",
       });
-
+    } catch (error) {
+      toast.error(error.message || "Something went wrong!");
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   }
 
   return (

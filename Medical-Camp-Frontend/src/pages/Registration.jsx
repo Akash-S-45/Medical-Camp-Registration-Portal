@@ -36,7 +36,7 @@ function Registration() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     if (isSubmitting) return;
@@ -53,10 +53,22 @@ function Registration() {
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      toast.success("Registration successful!");
+    try {
+      const response = await fetch("http://localhost:5000/api/registrations", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-      console.log(formData);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Registration failed!");
+      }
+
+      toast.success(data.message || "Registration successful!");
 
       setFormData({
         name: "",
@@ -65,8 +77,12 @@ function Registration() {
         camp: "",
       });
 
+      setIsOpen(false);
+    } catch (error) {
+      toast.error(error.message || "Something went wrong!");
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   }
 
   return (
