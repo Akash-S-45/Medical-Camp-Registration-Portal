@@ -2,7 +2,12 @@
 
 A full-stack web application that allows users to explore medical camps, register for camps, and contact the organizers.
 
-The application is built using React.js for the frontend, Node.js and Express.js for the backend, and MySQL for database management.
+Built using React.js, Node.js, Express.js, and TiDB Cloud (MySQL compatible database).
+
+## Live Demo
+
+- **Frontend:** https://medical-camp-frontend-iota.vercel.app
+- **Backend:** https://medical-camp-backend-dki6.onrender.com
 
 ## Features
 
@@ -10,9 +15,9 @@ The application is built using React.js for the frontend, Node.js and Express.js
 - Explore medical camp details.
 - Register for medical camps.
 - Submit contact messages.
-- Store registration and contact details in MySQL.
+- Store registration and contact details in a cloud database.
 - Responsive user interface.
-- Backend API integration.
+- REST API integration.
 - Form validation and success notifications.
 
 ## Technologies Used
@@ -36,7 +41,7 @@ The application is built using React.js for the frontend, Node.js and Express.js
 
 ### Database
 
-- MySQL
+- TiDB Cloud (MySQL compatible)
 - MySQL2
 
 ### Development Tools
@@ -46,32 +51,40 @@ The application is built using React.js for the frontend, Node.js and Express.js
 - Git
 - GitHub
 
+### Deployment
+
+- Vercel – Frontend
+- Render – Backend
+- TiDB Cloud – Database
+
 ## Project Structure
 
+```text
 Medical-Camp-Registration-Portal/
 │
 ├── Medical-Camp-Frontend/
-│ ├── public/
-│ ├── src/
-│ │ ├── assets/
-│ │ ├── components/
-│ │ ├── pages/
-│ │ ├── App.jsx
-│ │ ├── App.css
-│ │ ├── index.css
-│ │ └── main.jsx
-│ └── package.json
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   └── package.json
 │
 ├── Medical-Camp-Backend/
-│ ├── routes/
-│ │ ├── registrationRoutes.js
-│ │ └── contactRoutes.js
-│ ├── db.js
-│ ├── server.js
-│ └── package.json
+│   ├── routes/
+│   │   ├── registrationRoutes.js
+│   │   └── contactRoutes.js
+│   ├── db.js
+│   ├── server.js
+│   └── package.json
 │
 ├── .gitignore
 └── README.md
+```
 
 ## Installation and Setup
 
@@ -98,14 +111,16 @@ cd Medical-Camp-Registration-Portal/Medical-Camp-Backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder and configure your database credentials:
+Create a `.env` file inside the backend folder:
 
 ```env
 PORT=5000
-DB_HOST=localhost
-DB_USER=your_mysql_username
-DB_PASSWORD=your_mysql_password
+DB_HOST=your_database_host
+DB_PORT=4000
+DB_USER=your_database_username
+DB_PASSWORD=your_database_password
 DB_NAME=medical_camp_db
+FRONTEND_URL=http://localhost:5173
 ```
 
 Start the backend:
@@ -114,11 +129,13 @@ Start the backend:
 npm run dev
 ```
 
+**Note:** Configure your own TiDB Cloud credentials. Never upload `.env` or database passwords to GitHub.
+
 ### 4. Database Setup
 
-- Start MySQL Server.
-- Create a database named `medical_camp_db`.
-- Create the required tables: `registrations` and `contact_messages`.
+- Create a TiDB Cloud database named `medical_camp_db`.
+- Create the `registrations` and `contact_messages` tables.
+- Configure the database credentials in the backend `.env` file.
 
 ## API Endpoints
 
@@ -136,10 +153,10 @@ npm run dev
 | POST   | `/api/contact` | Submit a contact message      |
 | GET    | `/api/contact` | Retrieve all contact messages |
 
-### Base URL
+### Backend Base URL
 
 ```text
-http://localhost:5000
+https://medical-camp-backend-dki6.onrender.com
 ```
 
 ## Author
@@ -148,10 +165,10 @@ http://localhost:5000
 
 M.Sc. Information Technology
 
-GitHub: [Akash-S-45](https://github.com/Akash-S-45)
+GitHub: https://github.com/Akash-S-45
 
 ---
 
 ## Project Status
 
-Completed – Frontend and Backend integrated with MySQL database.
+**Completed** – Frontend, backend, and cloud database successfully integrated and deployed.
