@@ -54,7 +54,7 @@ function Registration() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/registrations", {
+      const response = await fetch("https://medical-camp-backend-dki6.onrender.com/api/registrations", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
