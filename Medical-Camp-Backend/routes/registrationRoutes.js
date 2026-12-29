@@ -5,12 +5,28 @@ const db = require("../db");
 
 // Registration API
 router.post("/", (req, res) => {
-  const { name, email, phone, camp } = req.body;
+  const { name, age, email, phone, camp } = req.body;
 
   // Validate empty fields
-  if (!name?.trim() || !email?.trim() || !phone?.trim() || !camp?.trim()) {
+  if (
+    !name?.trim() ||
+    age === undefined ||
+    age === null ||
+    !email?.trim() ||
+    !phone?.trim() ||
+    !camp?.trim()
+  ) {
     return res.status(400).json({
       message: "Please fill all the fields!",
+    });
+  }
+
+  // Validate age
+  const ageNumber = Number(age);
+
+  if (!Number.isInteger(ageNumber) || ageNumber < 1 || ageNumber > 120) {
+    return res.status(400).json({
+      message: "Please enter a valid age!",
     });
   }
 
@@ -23,7 +39,7 @@ router.post("/", (req, res) => {
     });
   }
 
-  // Validate phone number (10 digits)
+  // Validate phone number
   const phonePattern = /^[0-9]{10}$/;
 
   if (!phonePattern.test(phone.trim())) {
@@ -33,24 +49,28 @@ router.post("/", (req, res) => {
   }
 
   const sql = `
-    INSERT INTO registrations (name, email, phone, camp)
-    VALUES (?, ?, ?, ?)
+    INSERT INTO registrations (name, age, email, phone, camp)
+    VALUES (?, ?, ?, ?, ?)
   `;
 
-  db.query(sql, [name, email, phone, camp], (err, result) => {
-    if (err) {
-      console.error(err);
+  db.query(
+    sql,
+    [name.trim(), ageNumber, email.trim(), phone.trim(), camp.trim()],
+    (err, result) => {
+      if (err) {
+        console.error(err);
 
-      return res.status(500).json({
-        message: "Registration failed!",
+        return res.status(500).json({
+          message: "Registration failed!",
+        });
+      }
+
+      res.status(201).json({
+        message: "Registration successful!",
+        registrationId: result.insertId,
       });
-    }
-
-    res.status(201).json({
-      message: "Registration successful!",
-      registrationId: result.insertId,
-    });
-  });
+    },
+  );
 });
 
 // Get All Registrations

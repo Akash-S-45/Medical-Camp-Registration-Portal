@@ -4,12 +4,14 @@ import { useState } from "react";
 function Registration() {
   const [formData, setFormData] = useState({
     name: "",
+    age: "",
     email: "",
     phone: "",
     camp: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -18,11 +20,7 @@ function Registration() {
       ...formData,
       [name]: value,
     });
-
-    setSubmitted(false);
   }
-
-  const [isOpen, setIsOpen] = useState(false);
 
   function handleCampSelect(camp) {
     setFormData({
@@ -31,10 +29,7 @@ function Registration() {
     });
 
     setIsOpen(false);
-    setSubmitted(false);
   }
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -43,6 +38,7 @@ function Registration() {
 
     if (
       !formData.name.trim() ||
+      !formData.age ||
       !formData.email.trim() ||
       !formData.phone.trim() ||
       !formData.camp
@@ -51,16 +47,29 @@ function Registration() {
       return;
     }
 
+    const ageNumber = Number(formData.age);
+
+    if (!Number.isInteger(ageNumber) || ageNumber < 1 || ageNumber > 120) {
+      toast.error("Please enter a valid age!");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://medical-camp-backend-dki6.onrender.com/api/registrations", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://medical-camp-backend-dki6.onrender.com/api/registrations",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            ...formData,
+            age: ageNumber,
+          }),
         },
-        body: JSON.stringify(formData),
-      });
+      );
 
       const data = await response.json();
 
@@ -72,6 +81,7 @@ function Registration() {
 
       setFormData({
         name: "",
+        age: "",
         email: "",
         phone: "",
         camp: "",
@@ -98,6 +108,20 @@ function Registration() {
           type="text"
           placeholder="Enter your full name"
           value={formData.name}
+          onChange={handleChange}
+          required
+        />
+
+        <label htmlFor="age">Age</label>
+        <input
+          id="age"
+          name="age"
+          type="number"
+          placeholder="Enter your age"
+          min="1"
+          max="120"
+          step="1"
+          value={formData.age}
           onChange={handleChange}
           required
         />
@@ -165,12 +189,6 @@ function Registration() {
             "Submit"
           )}
         </button>
-
-        {submitted && (
-          <p className="success-message" role="status">
-            Registration submitted successfully!
-          </p>
-        )}
       </form>
     </div>
   );
