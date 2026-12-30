@@ -12,7 +12,7 @@ function Admin() {
         const token = localStorage.getItem("adminToken");
 
         const response = await fetch(
-          "https://medical-camp-backend-dki6.onrender.com/api/admin/login",
+          "https://medical-camp-backend-dki6.onrender.com/api/registrations",
           {
             headers: {
               Authorization: `Bearer ${token}`,
