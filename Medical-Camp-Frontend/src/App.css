@@ -780,3 +780,128 @@ background-attachment: scroll;
     margin-top: 10px;
   }
 }
+
+
+.admin-container {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 70px);
+  margin: 0;
+  padding: 40px 5%;
+  box-sizing: border-box;
+  background-image: url("/images/admin-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+.admin-container h1 {
+  font-size: 32px;
+  color: #15956b;
+  margin-bottom: 8px;
+}
+
+.admin-container > p {
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.admin-container h3 {
+  margin-bottom: 25px;
+  color: #10734f;
+}
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  text-align: left;
+}
+
+.admin-table-wrapper th,
+.admin-table-wrapper td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.admin-table-wrapper th {
+  background: #15956b;
+  color: white;
+  font-weight: 600;
+}
+
+.admin-table-wrapper tbody tr:hover {
+  background: #e8f7f0;
+}
+
+.admin-table-wrapper tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .admin-container {
+    width: 94%;
+    margin: 25px auto;
+  }
+
+  .admin-container h1 {
+    font-size: 25px;
+  }
+
+  .admin-table-wrapper th,
+  .admin-table-wrapper td {
+    padding: 11px;
+    font-size: 13px;
+  }
+}
+
+
+/* Mobile Registration Cards */
+
+.admin-cards {
+  display: none;
+}
+
+.admin-card {
+  background: #ffffff;
+  padding: 18px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  border-left: 4px solid #15956b;
+}
+
+.admin-card h3 {
+  color: #15956b;
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.admin-card p {
+  margin: 10px 0;
+  color: #444;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .admin-table-wrapper {
+    display: none;
+  }
+
+  .admin-cards {
+    display: block;
+    width: 100%;
+  }
+}

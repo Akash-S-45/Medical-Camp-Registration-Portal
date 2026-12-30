@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const authMiddleware = require("../middleware/authMiddleware");
 
 const db = require("../db");
 
@@ -74,7 +75,7 @@ router.post("/", (req, res) => {
 });
 
 // Get All Registrations
-router.get("/", (req, res) => {
+router.get("/", authMiddleware, (req, res) => {
   const sql = "SELECT * FROM registrations ORDER BY id DESC";
 
   db.query(sql, (err, results) => {

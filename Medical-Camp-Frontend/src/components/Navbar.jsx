@@ -77,6 +77,17 @@ function Navbar() {
             Contact
           </Link>
         </li>
+        <li>
+          <Link
+            to="/admin-login"
+            onClick={() => {
+              setInstantClose(true);
+              setMenuOpen(false);
+            }}
+          >
+            Admin
+          </Link>
+        </li>
       </ul>
     </nav>
   );
